@@ -1,0 +1,53 @@
+* {
+  background-image: none;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+window {
+  background-color: rgba(24, 25, 38, 0.88);
+}
+
+button {
+  color: #cad3f5;
+  background-color: #1e2030;
+  border: 2px solid #363a4f;
+  border-radius: 24px;
+  margin: 14px;
+  background-repeat: no-repeat;
+  background-position: center 40%;
+  background-size: 28%;
+  text-decoration-color: transparent;
+}
+
+button:focus,
+button:hover {
+  background-color: #363a4f;
+  border-color: #f5bde6;
+  color: #f5bde6;
+  background-size: 34%;
+  outline-style: none;
+}
+
+#lock {
+  background-image: image(url("/usr/share/wlogout/icons/lock.png"), url("/usr/local/share/wlogout/icons/lock.png"));
+}
+#logout {
+  background-image: image(url("/usr/share/wlogout/icons/logout.png"), url("/usr/local/share/wlogout/icons/logout.png"));
+}
+#suspend {
+  background-image: image(url("/usr/share/wlogout/icons/suspend.png"), url("/usr/local/share/wlogout/icons/suspend.png"));
+}
+#reboot {
+  background-image: image(url("/usr/share/wlogout/icons/reboot.png"), url("/usr/local/share/wlogout/icons/reboot.png"));
+}
+#shutdown {
+  background-image: image(url("/usr/share/wlogout/icons/shutdown.png"), url("/usr/local/share/wlogout/icons/shutdown.png"));
+}
+
+#shutdown:hover,
+#shutdown:focus {
+  border-color: #ed8796;
+  color: #ed8796;
+}

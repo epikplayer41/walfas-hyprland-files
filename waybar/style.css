@@ -1,0 +1,147 @@
+@define-color rosewater #f4dbd6;
+@define-color flamingo  #f0c6c6;
+@define-color pink      #f5bde6;
+@define-color mauve     #c6a0f6;
+@define-color red       #ed8796;
+@define-color peach     #f5a97f;
+@define-color yellow    #eed49f;
+@define-color green     #a6da95;
+@define-color teal      #8bd5ca;
+@define-color sky       #91d7e3;
+@define-color sapphire  #7dc4e4;
+@define-color blue      #8aadf4;
+@define-color lavender  #b7bdf8;
+@define-color text      #cad3f5;
+@define-color overlay0  #6e738d;
+@define-color surface1  #494d64;
+@define-color surface0  #363a4f;
+@define-color base      #24273a;
+@define-color mantle    #1e2030;
+@define-color crust     #181926;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans CJK JP", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background: linear-gradient(90deg,
+      alpha(@mantle, 0.94) 0%,
+      alpha(@base, 0.92) 50%,
+      alpha(@mantle, 0.94) 100%);
+  color: @text;
+  border-bottom: 2px solid @mauve;
+}
+
+tooltip {
+  background: @base;
+  border: 2px solid @pink;
+  border-radius: 12px;
+}
+tooltip label { color: @text; }
+
+#custom-launcher, #workspaces, #window, #custom-cava, #clock, #mpris, #tray,
+#power-profiles-daemon, #cpu, #memory, #temperature, #backlight,
+#pulseaudio, #bluetooth, #network, #battery, #language, #custom-power,
+#custom-sep {
+  padding: 0 12px;
+  margin: 0;
+  background: transparent;
+}
+
+#custom-sep { color: @surface1; padding: 0 2px; }
+
+#custom-launcher {
+  font-size: 20px;
+  color: @crust;
+  background: linear-gradient(135deg, @pink, @mauve);
+  padding: 0 16px;
+  margin-right: 8px;
+  border-radius: 0 0 18px 0;
+}
+#custom-launcher:hover {
+  background: linear-gradient(135deg, @mauve, @blue);
+}
+
+#workspaces { padding: 0 4px; }
+#workspaces button {
+  padding: 0 9px;
+  margin: 5px 2px;
+  color: @overlay0;
+  background: transparent;
+  border-radius: 10px;
+  transition: all 0.25s ease;
+}
+#workspaces button:hover {
+  color: @pink;
+  background: alpha(@pink, 0.15);
+}
+#workspaces button.active {
+  color: @crust;
+  background: linear-gradient(135deg, @pink, @mauve);
+  padding: 0 14px;
+}
+#workspaces button.urgent {
+  color: @crust;
+  background: @red;
+}
+
+#window { color: @lavender; font-weight: 500; }
+window#waybar.empty #window { background: transparent; }
+
+#custom-cava {
+  color: @pink;
+  font-size: 15px;
+  letter-spacing: 1px;
+  padding: 0 14px;
+}
+#clock { color: @text; }
+#mpris { color: @mauve; }
+#mpris.paused { color: @overlay0; }
+
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+#power-profiles-daemon { color: @green; font-size: 15px; }
+#power-profiles-daemon.performance { color: @red; }
+#power-profiles-daemon.balanced    { color: @blue; }
+#power-profiles-daemon.power-saver { color: @green; }
+
+#cpu         { color: @sapphire; }
+#memory      { color: @teal; }
+#temperature { color: @peach; }
+#temperature.critical { color: @red; }
+#backlight   { color: @yellow; }
+#pulseaudio  { color: @pink; }
+#pulseaudio.muted { color: @overlay0; }
+#bluetooth   { color: @blue; }
+#bluetooth.connected { color: @sky; }
+#bluetooth.off, #bluetooth.disabled { color: @overlay0; }
+#network     { color: @lavender; }
+#network.disconnected { color: @red; }
+#battery     { color: @green; }
+#battery.charging, #battery.plugged { color: @teal; }
+#battery.warning:not(.charging) { color: @yellow; }
+#battery.critical:not(.charging) {
+  color: @red;
+  animation: blink 0.8s steps(2) infinite;
+}
+#language { color: @flamingo; }
+
+#custom-power {
+  font-size: 20px;
+  color: @crust;
+  background: linear-gradient(135deg, @pink, @mauve);
+  padding: 0 16px;
+  margin-left: 8px;
+  border-radius: 0 0 0 18px;
+}
+#custom-power:hover {
+  background: linear-gradient(135deg, @mauve, @blue);
+}
+
+@keyframes blink { to { color: @crust; background: @red; } }

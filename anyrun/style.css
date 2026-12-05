@@ -1,0 +1,68 @@
+@define-color base      #24273a;
+@define-color mantle    #1e2030;
+@define-color surface0  #363a4f;
+@define-color surface1  #494d64;
+@define-color overlay2  #939ab7;
+@define-color text      #cad3f5;
+@define-color subtext0  #a5adcb;
+@define-color blue      #8aadf4;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
+  font-size: 1.05rem;
+}
+
+window {
+  background: transparent;
+}
+
+box.main {
+  background-color: @base;
+  border: 3px solid @blue;
+  border-radius: 20px;
+  padding: 12px;
+}
+
+text {
+  background-color: @surface0;
+  color: @text;
+  border: 1px solid @overlay2;
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin-bottom: 8px;
+}
+
+/* Fix white background on the results list */
+listview,
+list,
+.matches {
+  background-color: transparent;
+  background: none;
+}
+
+listview > row,
+list > row,
+.match {
+  background-color: transparent;
+  color: @text;
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin: 2px 0;
+}
+
+listview > row:selected,
+list > row:selected,
+.match:selected {
+  background-color: @surface1;
+  border-left: 3px solid @blue;
+}
+
+.match .title,
+label {
+  color: @text;
+}
+
+.match .description {
+  font-size: 0.85rem;
+  color: @subtext0;
+}
